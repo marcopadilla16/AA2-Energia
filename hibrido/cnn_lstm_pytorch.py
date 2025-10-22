@@ -14,6 +14,8 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
 import warnings
+import json
+
 warnings.filterwarnings('ignore')
 
 # Configuración de estilo para gráficos
@@ -83,11 +85,12 @@ class CNNLSTMModel(nn.Module):
         # Calcular dimensión después de pooling
         pooled_length = sequence_length // 4  # 2 pooling layers with size 2
 
-        # Bloque LSTM
+        # Bloque LSTM. Captura el contexto temporal
         self.lstm1 = nn.LSTM(input_size=128, hidden_size=128,
                             num_layers=1, batch_first=True, dropout=0)
         self.dropout3 = nn.Dropout(0.3)
 
+        # Refina la comprension temporal
         self.lstm2 = nn.LSTM(input_size=128, hidden_size=64,
                             num_layers=1, batch_first=True, dropout=0)
         self.dropout4 = nn.Dropout(0.3)
@@ -575,12 +578,15 @@ def main():
     print("="*70)
     print("MODELO HÍBRIDO CNN-LSTM PARA FORECASTING - PyTorch")
     print("="*70)
-
+    #Leer los parámetros desde el archivo JSON
+    with open('../params.json', 'r') as f:
+        params = json.load(f)
+    
     # Parámetros
-    SEQUENCE_LENGTH = 30
-    FORECAST_HORIZON = 1
-    TEST_SIZE = 0.15
-    VAL_SIZE = 0.15
+    SEQUENCE_LENGTH = params.get("SEQUENCE_LENGTH", 30)
+    FORECAST_HORIZON = params.get("FORECAST_HORIZON", 1)
+    TEST_SIZE = params.get("TEST_SIZE", 0.15)
+    VAL_SIZE = params.get("VALIDATION_SIZE", 0.15)
     EPOCHS = 100
     BATCH_SIZE = 32
     LEARNING_RATE = 0.001

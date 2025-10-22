@@ -1,0 +1,5 @@
+{
+    "TEST_SIZE":0.15,
+    "RANDOM_SEED":42, 
+    "VALIDATION_SIZE":0.15
+}
