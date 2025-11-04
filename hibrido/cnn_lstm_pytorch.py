@@ -291,8 +291,7 @@ class EnergyForecastCNNLSTMPyTorch:
         criterion = nn.MSELoss()
         optimizer = optim.Adam(self.model.parameters(), lr=lr)
         scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-            optimizer, mode='min', factor=0.5, patience=10, verbose=True
-        )
+            optimizer, mode='min', factor=0.5, patience=10)
 
         best_val_loss = float('inf')
         patience_counter = 0
