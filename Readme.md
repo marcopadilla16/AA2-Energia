@@ -2,6 +2,9 @@
 
 Analizar la perfomance de diferentes modelos para predecir la demanda de energia
 
+### Referencias: 
+ - Monash Time Series Repository
+ - Unified Long Horizon Time Series Benchmark de MIMUW.
 
 
 ### Proceso común (??) de construcción

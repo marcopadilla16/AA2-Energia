@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================
+% PAQUETES BÁSICOS
+% =============================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lipsum}
+\usepackage{microtype}          % Mejor tipografía
+\usepackage{graphicx}           % Imágenes
+\usepackage{amsmath, amsfonts}  % Matemática
+\usepackage{hyperref}           % Links clickeables
+\usepackage{booktabs}           % Tablas pro
+\usepackage{float}              % Control de figuras
+\usepackage{geometry}           % Márgenes
+\geometry{margin=2.5cm}
+
+% =============================
+% TÍTULO
+% =============================
+\title{\textbf{Comparativa de Modelos de Machine Learning para el Pronóstico de la Demanda de Energía en el Corto Plazo}}
+\author{Autor: Nombre Apellido}
+\date{\today}
+
+% =============================
+% DOCUMENTO
+% =============================
+\begin{document}
+
+\maketitle
+
+% =============================
+% ABSTRACT
+% =============================
+\begin{abstract}
+Este estudio presenta un análisis comparativo de diversos modelos de \textit{machine learning} 
+aplicados al pronóstico de la demanda de energía en el corto plazo. 
+Utilizando una serie temporal real, se evalúan enfoques estadísticos tradicionales 
+junto con arquitecturas modernas de aprendizaje profundo, incluyendo redes convolucionales y redes recurrentes. 
+Los modelos se comparan en términos de precisión predictiva, estabilidad y eficiencia computacional 
+bajo condiciones experimentales uniformes. 
+Los resultados obtenidos permiten identificar las fortalezas y limitaciones de cada método, 
+ofreciendo una guía para la selección de técnicas adecuadas en escenarios de predicción de demanda energética.
+\end{abstract}
+
+\section{Introducción}
+La predicción de la demanda de energía es un componente esencial para la planificación y operación de sistemas eléctricos modernos...
+% Puedes borrar \lipsum y escribir tu contenido
+\lipsum[2]
+
+\section{Descripción del Dataset}
+Descripción del origen, escala temporal, variables, etc.
+\lipsum[3]
+
+\section{Metodología}
+Explicar modelos usados (ARIMA, RF, LSTM, CNN+LSTM, etc.)
+\lipsum[4]
+
+\section{Resultados}
+Comparación cuantitativa con métricas (MAE, RMSE, MAPE...).
+\lipsum[5]
+
+\section{Conclusiones}
+Resumen de los hallazgos principales.
+\lipsum[6]
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

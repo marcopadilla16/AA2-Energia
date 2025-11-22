@@ -82,9 +82,6 @@ class CNNLSTMModel(nn.Module):
         self.pool2 = nn.MaxPool1d(kernel_size=2)
         self.dropout2 = nn.Dropout(0.3)
 
-        # Calcular dimensión después de pooling
-        pooled_length = sequence_length // 4  # 2 pooling layers with size 2
-
         # Bloque LSTM. Captura el contexto temporal
         self.lstm1 = nn.LSTM(input_size=128, hidden_size=128,
                             num_layers=1, batch_first=True, dropout=0)
@@ -95,7 +92,7 @@ class CNNLSTMModel(nn.Module):
                             num_layers=1, batch_first=True, dropout=0)
         self.dropout4 = nn.Dropout(0.3)
 
-        # Capas densas
+        # Capas densas. Transforman la salida en una prediccion
         self.fc1 = nn.Linear(64, 128)
         self.bn5 = nn.BatchNorm1d(128)
         self.dropout5 = nn.Dropout(0.3)
@@ -117,13 +114,13 @@ class CNNLSTMModel(nn.Module):
         x = self.relu(self.bn1(self.conv1(x)))
         x = self.relu(self.bn2(self.conv2(x)))
         x = self.pool1(x)
-        x = self.dropout1(x)
+        #x = self.dropout1(x)
 
         # Bloque CNN 2
         x = self.relu(self.bn3(self.conv3(x)))
         x = self.relu(self.bn4(self.conv4(x)))
         x = self.pool2(x)
-        x = self.dropout2(x)
+        #x = self.dropout2(x)
 
         # Transponer para LSTM: (batch, sequence_length, features)
         x = x.transpose(1, 2)
@@ -133,7 +130,7 @@ class CNNLSTMModel(nn.Module):
         x = self.dropout3(x)
 
         x, _ = self.lstm2(x)
-        x = self.dropout4(x)
+        #x = self.dropout4(x)
 
         # Tomar solo el último timestep
         x = x[:, -1, :]
