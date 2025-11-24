@@ -1,2 +1,0 @@
-run_number;model;window_size;batch_size;learning_rate;epochs;device;training_time_sec;train_loss;val_loss;mae;mse;r2;rmse
-1;encoder-only-transformer;30;32;0,001;50 (44);cpu;983,37;0,08716760690687067;0,14861851521892103;17,25678253173828;621,0565795898438;0,8244001269340515;24,921007
