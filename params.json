@@ -12,7 +12,7 @@
     "BATCH_SIZE":32,
     "DROPOUT": 0.3,
     "EPOCHS":100,
-
+    "SEQUENCE_LENGTH":90,
     "RANDOM_SEED":42,
     "TRAIN_SIZE":0.7,
     "VALIDATION_SIZE":0.15,

@@ -1,0 +1,21 @@
+{
+    "FILE_PATH_DATA_OUTPUT":"data_2.csv",
+    "COLUMNS_INTEREST":["fecha", "tipo_dia", "consumo", "potencia_pico", "temp_media_gba"],
+    "FEATURES_EXCLUDES":["fecha","tipo_dia","consumo"],
+    "NUM_COLUMNS":["consumo", "potencia_pico", "temp_media_gba"],
+    "CAT_COLUMNS":["tipo_dia"],
+    "DECIMAL_PRECISION":3,
+    "FILE_PATH_TRAIN_DATA": "../data/train_data.csv",
+    "FILE_PATH_TEST_DATA": "../data/test_data.csv",
+    "FILE_PATH_VALIDATION_DATA": "../data/val_data.csv",
+    "FORECAST_HORIZON":1,
+    "BATCH_SIZE":32,
+    "DROPOUT": 0.3,
+    "EPOCHS":100,
+    "SEQUENCE_LENGTH":30,
+    "RANDOM_SEED":42,
+    "TRAIN_SIZE":0.7,
+    "VALIDATION_SIZE":0.15,
+    "TEST_SIZE":0.15,
+    "EARLY_STOPPING_PATIENCE":10
+}
