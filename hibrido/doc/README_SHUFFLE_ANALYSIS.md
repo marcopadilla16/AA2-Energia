@@ -379,15 +379,6 @@ feature_cols = [col for col in df.columns
 
 ---
 
-## 🏆 Conclusión
-
-Has descubierto algo **importante y poco obvio**: tu modelo puede estar en una trampa de memorización.
-
-**Buena noticia:** Ya tienes herramientas para diagnosticarlo rigorosamente.
-
-**Próximo paso:** Ejecuta el notebook diagnostic y sigue las recomendaciones basadas en la literatura académica.
-
----
 
 *Documentación preparada basada en estándares de investigación en series de tiempo (Box & Jenkins, Brockwell & Davis, Hyndman & Athanasopoulos, Bergmeir et al.).*
 
