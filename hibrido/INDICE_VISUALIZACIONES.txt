@@ -1,0 +1,466 @@
+================================================================================
+                        INDICE DE VISUALIZACIONES
+                      ARQUITECTURA CNN-LSTM
+================================================================================
+
+UBICACION: /Users/carbonecar/maestria_ia/AAII/trabajo_practico/energia/hibrido/
+
+TOTAL: 15 ARCHIVOS GENERADOS
+Tamaño total: ~2.0 MB
+
+================================================================================
+                    DIAGRAMAS VISUALES (3 PNG)
+================================================================================
+
+1. arquitectura_cnn_lstm.png (997 KB)
+   TIPO: Diagrama detallado visual
+   CONTENIDO:
+   ├─ Arquitectura completa del modelo
+   ├─ Todas las capas (CNN, LSTM, Dense)
+   ├─ Dimensiones de entrada/salida
+   ├─ Flujo de datos de arriba hacia abajo
+   ├─ Colores por tipo de capa
+   ├─ Leyenda de tipos
+   ├─ Panel de estadísticas
+   └─ Descripciones de bloques
+
+   CUANDO USAR: Presentaciones, documentación, entendimiento general
+   COMO ABRIR: Cualquier visor de imágenes
+
+2. analisis_arquitectura_cnn_lstm.png (854 KB)
+   TIPO: Análisis de parámetros
+   CONTENIDO:
+   ├─ Gráfico de barras: parámetros por capa
+   ├─ Pie chart: distribución por tipo de capa
+   ├─ Flujo detallado de dimensiones
+   ├─ Tabla de información general
+   ├─ Métricas completas
+   └─ Configuración de entrenamiento
+
+   CUANDO USAR: Análisis técnico, auditoría de arquitectura
+   COMO ABRIR: Cualquier visor de imágenes
+
+3. arquitectura_cnn_lstm_graphviz.png (75 KB)
+   TIPO: Diagrama técnico Graphviz
+   CONTENIDO:
+   ├─ Flujo de datos compacto
+   ├─ Nodos por operación
+   ├─ Conexiones explícitas
+   ├─ Colores por tipo de operación
+   └─ Formato profesional minimalista
+
+   CUANDO USAR: Documentación técnica, referencias rápidas
+   COMO ABRIR: Cualquier visor de imágenes
+
+================================================================================
+                    SCRIPTS EJECUTABLES (4 PY)
+================================================================================
+
+1. generar_diagramas_arquitectura.py (4.3 KB) *** SCRIPT MAESTRO ***
+   TIPO: Automatización
+   FUNCION: Ejecuta todos los scripts de visualización
+   GENERA:
+   ├─ arquitectura_cnn_lstm.png
+   ├─ analisis_arquitectura_cnn_lstm.png
+   ├─ arquitectura_cnn_lstm_graphviz.png
+   ├─ parametros_por_capa.csv
+   └─ resumen_modelo.csv
+
+   COMO EJECUTAR: python generar_diagramas_arquitectura.py
+   RECOMENDADO: Para regenerar todas las visualizaciones
+
+2. visualizar_arquitectura_cnn_lstm.py (13 KB)
+   TIPO: Generador de diagrama principal
+   FUNCION: Crea diagrama detallado con matplotlib
+   GENERA: arquitectura_cnn_lstm.png
+
+   COMO EJECUTAR: python visualizar_arquitectura_cnn_lstm.py
+   CUANDO: Si solo necesita actualizar el diagrama principal
+
+3. analizar_arquitectura_cnn_lstm.py (11 KB)
+   TIPO: Generador de análisis de parámetros
+   FUNCION: Analiza parámetros y crea gráficos
+   GENERA:
+   ├─ analisis_arquitectura_cnn_lstm.png
+   ├─ parametros_por_capa.csv
+   └─ resumen_modelo.csv
+
+   COMO EJECUTAR: python analizar_arquitectura_cnn_lstm.py
+   CUANDO: Si solo necesita análisis de parámetros
+
+4. visualizar_arquitectura_graphviz.py (4.2 KB)
+   TIPO: Generador de diagrama Graphviz
+   FUNCION: Crea diagrama técnico con Graphviz
+   GENERA:
+   ├─ arquitectura_cnn_lstm_graphviz.png
+   └─ arquitectura_cnn_lstm.dot
+
+   COMO EJECUTAR: python visualizar_arquitectura_graphviz.py
+   NOTA: Instala automáticamente dependencias si es necesario
+
+================================================================================
+                    DATOS Y METADATOS (3 CSV/DOT)
+================================================================================
+
+1. parametros_por_capa.csv (575 B)
+   TIPO: Datos tabulares
+   COLUMNAS:
+   ├─ Layer: Nombre de la capa
+   ├─ Type: Tipo (Conv1d, LSTM, Linear, etc.)
+   ├─ In Channels: Dimensión de entrada
+   ├─ Out Channels: Dimensión de salida
+   ├─ Kernel Size: Tamaño del kernel
+   └─ Parameters: Número de parámetros
+
+   COMO USAR: Importar en Excel, Pandas, Google Sheets
+   CUANDO: Análisis detallado por capa
+
+2. resumen_modelo.csv (165 B)
+   TIPO: Resumen ejecutivo
+   CONTIENE:
+   ├─ Total de parámetros: 158,593
+   ├─ Parámetros entrenables: 158,593
+   ├─ Dimensión entrada: (batch, 30, 25)
+   ├─ Dimensión salida: (batch, 1)
+   └─ Número de capas: 16
+
+   COMO USAR: Referencia rápida, métricas generales
+   CUANDO: Necesita información ejecutiva
+
+3. arquitectura_cnn_lstm.dot (3.9 KB)
+   TIPO: Código Graphviz puro
+   CONTENIDO:
+   ├─ Definición de nodos (operaciones)
+   ├─ Definición de arcos (conexiones)
+   ├─ Atributos de estilo
+   └─ Información de layout
+
+   COMO USAR:
+   ├─ Editar en editor de texto
+   ├─ Regenerar: dot -Tpng archivo.dot -o archivo.png
+   ├─ Convertir a PDF: dot -Tpdf archivo.dot -o archivo.pdf
+   └─ Convertir a SVG: dot -Tsvg archivo.dot -o archivo.svg
+
+   CUANDO: Necesita formato personalizado o editable
+
+================================================================================
+                    DOCUMENTACION (3 MD/TXT)
+================================================================================
+
+1. ARQUITECTURA_CNN_LSTM.md (11 KB) *** ESPECIFICACIONES TECNICAS ***
+   CONTENIDO:
+   ├─ Descripción general del modelo
+   ├─ Visualizaciones disponibles
+   ├─ Especificaciones técnicas detalladas
+   ├─ Estadísticas del modelo
+   ├─ Regularización contra overfitting
+   ├─ Flujo de datos completo
+   ├─ Interpretación de arquitectura
+   ├─ Configuración de entrenamiento
+   └─ Referencias bibliográficas
+
+   CUANDO LEER: Entendimiento profundo de la arquitectura
+   PARA QUIEN: Investigadores, ingenieros, estudiantes
+
+2. README_VISUALIZACIONES.md (8.9 KB) *** GUIA COMPLETA ***
+   CONTENIDO:
+   ├─ Descripción de cada archivo
+   ├─ Instrucciones de uso
+   ├─ Interpretación de diagramas
+   ├─ Estadísticas clave
+   ├─ Regularización explicada
+   ├─ Archivos CSV
+   ├─ Código DOT
+   ├─ Requisitos
+   ├─ Troubleshooting
+   └─ Preguntas frecuentes
+
+   CUANDO LEER: Necesita guía práctica completa
+   PARA QUIEN: Todos los usuarios
+
+3. GUIA_RAPIDA.txt (5.3 KB) *** REFERENCIA RAPIDA ***
+   CONTENIDO:
+   ├─ Resumen de archivos
+   ├─ Cómo usar rápidamente
+   ├─ Resumen de arquitectura
+   ├─ Distribución de parámetros
+   ├─ Interpretación de colores
+   ├─ Requisitos
+   ├─ Preguntas frecuentes
+   └─ Siguientes pasos
+
+   CUANDO LEER: Necesita información de forma rápida
+   PARA QUIEN: Usuarios nuevos
+
+4. RESUMEN_COMPLETO.txt (Este archivo más detallado)
+   CONTENIDO:
+   ├─ Listado completo de 13 archivos
+   ├─ Estadísticas del modelo
+   ├─ Instrucciones de uso
+   ├─ Interpretación de diagramas
+   ├─ Características principales
+   ├─ Scripts ejecutables
+   ├─ Flujo completo de datos
+   └─ Preguntas frecuentes
+
+   CUANDO LEER: Referencia completa de todo
+   PARA QUIEN: Usuarios avanzados
+
+================================================================================
+                    COMO COMENZAR (PASOS RECOMENDADOS)
+================================================================================
+
+PASO 1: PRIMER DIAGRAMA
+   Abra: arquitectura_cnn_lstm.png
+   Tiempo: 5 minutos
+   Objetivo: Ver la arquitectura general
+
+PASO 2: LECTURA RAPIDA
+   Lea: GUIA_RAPIDA.txt
+   Tiempo: 10 minutos
+   Objetivo: Entender componentes principales
+
+PASO 3: ANALISIS DE PARAMETROS
+   Abra: analisis_arquitectura_cnn_lstm.png
+   Tiempo: 10 minutos
+   Objetivo: Entender distribución de parámetros
+
+PASO 4: ESPECIFICACIONES TECNICAS
+   Lea: ARQUITECTURA_CNN_LSTM.md
+   Tiempo: 30 minutos
+   Objetivo: Entendimiento profundo
+
+PASO 5: REFERENCIA DETALLADA
+   Lea: README_VISUALIZACIONES.md
+   Tiempo: 20 minutos
+   Objetivo: Resolución de dudas específicas
+
+PASO 6: DATOS TABULARES
+   Abra: parametros_por_capa.csv y resumen_modelo.csv
+   Tiempo: 5 minutos
+   Objetivo: Información técnica exacta
+
+TIEMPO TOTAL: ~80 minutos para entendimiento completo
+
+================================================================================
+                    ARBOL DE ARCHIVOS
+================================================================================
+
+trabajo_practico/energia/hibrido/
+├── VISUALIZACIONES/
+│   ├── DIAGRAMAS PNG (3)
+│   │   ├── arquitectura_cnn_lstm.png (997 KB) [PRINCIPAL]
+│   │   ├── analisis_arquitectura_cnn_lstm.png (854 KB)
+│   │   └── arquitectura_cnn_lstm_graphviz.png (75 KB)
+│   │
+│   ├── SCRIPTS PYTHON (4)
+│   │   ├── generar_diagramas_arquitectura.py (4.3 KB) [MAESTRO]
+│   │   ├── visualizar_arquitectura_cnn_lstm.py (13 KB)
+│   │   ├── analizar_arquitectura_cnn_lstm.py (11 KB)
+│   │   └── visualizar_arquitectura_graphviz.py (4.2 KB)
+│   │
+│   ├── DATOS (3)
+│   │   ├── parametros_por_capa.csv (575 B)
+│   │   ├── resumen_modelo.csv (165 B)
+│   │   └── arquitectura_cnn_lstm.dot (3.9 KB)
+│   │
+│   └── DOCUMENTACION (4)
+│       ├── ARQUITECTURA_CNN_LSTM.md (11 KB)
+│       ├── README_VISUALIZACIONES.md (8.9 KB)
+│       ├── GUIA_RAPIDA.txt (5.3 KB)
+│       └── RESUMEN_COMPLETO.txt (Este archivo)
+
+================================================================================
+                    ESTADISTICAS
+================================================================================
+
+TOTAL ARCHIVOS: 15
+TAMAÑO TOTAL: ~2.0 MB
+
+DESGLOSE:
+  Diagramas PNG:      1,926 KB (95%)
+  Scripts Python:      32.5 KB (1.6%)
+  Documentación:       35.2 KB (1.7%)
+  Datos CSV/DOT:        4.6 KB (0.2%)
+
+LINEAS DE CODIGO PYTHON: ~1,500
+LINEAS DE DOCUMENTACION: ~1,000
+
+================================================================================
+                    REQUISITOS
+================================================================================
+
+PARA VER DIAGRAMAS:
+  • Visor de imágenes (incluido en SO)
+
+PARA LEER DOCUMENTACION:
+  • Editor de texto o markdown viewer
+  • Navegador web (para .md)
+
+PARA EJECUTAR SCRIPTS:
+  • Python 3.7+
+  • pip install torch matplotlib graphviz pandas numpy
+
+PARA GRAPHVIZ DEL SISTEMA:
+  • macOS: brew install graphviz
+  • Linux: sudo apt-get install graphviz
+  • Windows: https://graphviz.org/download/
+
+================================================================================
+                    PREGUNTAS FRECUENTES
+================================================================================
+
+¿Por dónde comienzo?
+→ Abra arquitectura_cnn_lstm.png y luego lea GUIA_RAPIDA.txt
+
+¿Dónde está la información técnica detallada?
+→ En ARQUITECTURA_CNN_LSTM.md
+
+¿Cómo veo parámetros por capa?
+→ En parametros_por_capa.csv o en analisis_arquitectura_cnn_lstm.png
+
+¿Cómo regenero los diagramas?
+→ python generar_diagramas_arquitectura.py
+
+¿Puedo modificar el modelo?
+→ Sí, edite cnn_lstm.ipynb y regenere los diagramas
+
+¿En qué formato están los datos?
+→ CSV (Excel compatible) y Graphviz DOT
+
+================================================================================
+                    NAVEGACION POR TIPO DE USUARIO
+================================================================================
+
+USUARIO NUEVO:
+  1. Ver: arquitectura_cnn_lstm.png
+  2. Leer: GUIA_RAPIDA.txt
+  3. Ver: analisis_arquitectura_cnn_lstm.png
+  4. Tiempo: 30 minutos
+
+INGENIERO/INVESTIGADOR:
+  1. Ver: arquitectura_cnn_lstm.png
+  2. Leer: ARQUITECTURA_CNN_LSTM.md
+  3. Ver: parametros_por_capa.csv
+  4. Referencia: README_VISUALIZACIONES.md
+  5. Tiempo: 60 minutos
+
+USUARIO TECNICO:
+  1. Ver: arquitectura_cnn_lstm_graphviz.png
+  2. Editar: arquitectura_cnn_lstm.dot
+  3. Consultar: parametros_por_capa.csv
+  4. Regenerar: python generar_diagramas_arquitectura.py
+  5. Tiempo: 40 minutos
+
+ESTUDIANTE:
+  1. Ver: arquitectura_cnn_lstm.png
+  2. Leer: ARQUITECTURA_CNN_LSTM.md
+  3. Entender: Flujo de datos (en .md)
+  4. Practicar: Regenerar diagramas
+  5. Tiempo: 90 minutos
+
+================================================================================
+                    CASOS DE USO
+================================================================================
+
+PARA PRESENTACION:
+  Usar: arquitectura_cnn_lstm.png
+  Complementar con: GUIA_RAPIDA.txt
+
+PARA DOCUMENTACION:
+  Usar: ARQUITECTURA_CNN_LSTM.md
+  Incluir: arquitectura_cnn_lstm.png
+  Datos: parametros_por_capa.csv
+
+PARA PUBLICACION:
+  Usar: arquitectura_cnn_lstm_graphviz.png
+  Referencia: README_VISUALIZACIONES.md
+  Datos: resumen_modelo.csv
+
+PARA INVESTIGACION:
+  Leer: ARQUITECTURA_CNN_LSTM.md
+  Analizar: analisis_arquitectura_cnn_lstm.png
+  Detalles: parametros_por_capa.csv
+
+PARA ENSENANZA:
+  Mostrar: arquitectura_cnn_lstm.png
+  Explicar: Contenidos de ARQUITECTURA_CNN_LSTM.md
+  Ejercicio: Regenerar diagramas
+
+================================================================================
+                    MANTENIMIENTO
+================================================================================
+
+PARA ACTUALIZAR SI MODIFICA EL MODELO:
+  1. Edite: cnn_lstm.ipynb (clase CNNLSTMModel)
+  2. Ejecute: python generar_diagramas_arquitectura.py
+  3. Verifique: Nueva arquitectura en PNG
+
+PARA PERSONALIZAR:
+  • Edite: arquitectura_cnn_lstm.py (colores, fuentes)
+  • O edite: arquitectura_cnn_lstm.dot (estructura)
+
+PARA CONVERTIR GRAPHVIZ A OTROS FORMATOS:
+  PDF: dot -Tpdf arquitectura_cnn_lstm.dot -o salida.pdf
+  SVG: dot -Tsvg arquitectura_cnn_lstm.dot -o salida.svg
+  PNG: dot -Tpng arquitectura_cnn_lstm.dot -o salida.png
+
+================================================================================
+                    SOPORTE Y REFERENCIAS
+================================================================================
+
+ERRORES COMUNES:
+  • ImportError: Ejecutar pip install torch matplotlib graphviz pandas
+  • Graphviz no encontrado: Instalar del sistema (brew, apt-get, etc.)
+  • PNG pequeño: Abrir con zoom en visor de imágenes
+
+REFERENCIAS EXTERNAS:
+  • PyTorch: https://pytorch.org/docs/
+  • Graphviz: https://graphviz.org/
+  • CNN: https://arxiv.org/abs/1703.06643
+  • LSTM: https://www.bioinf.jku.at/publications/older/2604.pdf
+
+================================================================================
+                    NOTAS IMPORTANTES
+================================================================================
+
+1. PRESERVAR ARCHIVOS:
+   ✓ Los PNGs son de alta resolución (300 DPI)
+   ✓ Adecuados para impresión y presentaciones
+   ✓ Tamaño es de ~2MB (poco para compartir)
+
+2. REPRODUCIBILIDAD:
+   ✓ Los scripts son determinísticos
+   ✓ Siempre generan los mismos diagramas
+   ✓ A menos que modifique cnn_lstm.ipynb
+
+3. DOCUMENTACION VIVA:
+   ✓ Los archivos reflejan el modelo actual
+   ✓ Actualice si cambia la arquitectura
+   ✓ Los scripts lo hacen automáticamente
+
+4. COMPATIBILIDAD:
+   ✓ PNGs: Cualquier SO y visor
+   ✓ CSV: Excel, Google Sheets, Python
+   ✓ Python: 3.7 o superior
+
+================================================================================
+                    LICENCIA Y ATRIBUCION
+================================================================================
+
+Estos archivos fueron generados automáticamente por scripts Python.
+Basados en la arquitectura CNN-LSTM implementada en PyTorch.
+Para uso educativo y de investigación.
+
+Generado: 2025-11-25
+Versión: 1.0
+
+================================================================================
+                    FIN DEL INDICE
+================================================================================
+
+Para comenzar: Abra arquitectura_cnn_lstm.png
+Para entender: Lea GUIA_RAPIDA.txt
+Para profundizar: Lea ARQUITECTURA_CNN_LSTM.md
+
+================================================================================

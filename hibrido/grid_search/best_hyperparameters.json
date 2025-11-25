@@ -1,0 +1,14 @@
+{
+    "learning_rate": 0.002,
+    "lstm_hidden_1": 96.0,
+    "lstm_hidden_2": 48.0,
+    "dropout_rate": 0.3,
+    "weight_decay": 0.001,
+    "patience": 5.0,
+    "val_loss": 0.2892578989267349,
+    "val_mae": 0.562253745396932,
+    "best_epoch": 4.0,
+    "test_mae": 39.206687927246094,
+    "test_rmse": 51.316874718355315,
+    "test_r2": 0.24700242280960083
+}

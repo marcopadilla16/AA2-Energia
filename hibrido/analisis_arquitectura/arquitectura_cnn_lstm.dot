@@ -1,0 +1,97 @@
+// CNN-LSTM Architecture
+digraph {
+	nodesep=0.5 rankdir=TB ranksep=0.7 size="12,20"
+	node [fontname=Courier fontsize=9 shape=box style="rounded,filled"]
+	input [label="INPUT
+(batch, 30, 25)
+30 timesteps × 25 features" fillcolor="#E8F4F8" fontcolor=black shape=box style="rounded,filled"]
+	transpose1 [label="Transpose
+(batch, 25, 30)" fillcolor="#FFD54F" fontcolor=black shape=box style="rounded,filled"]
+	conv1 [label="Conv1d(25→64, k=3, p=1)
++ ReLU
+(batch, 64, 30)" fillcolor="#B3E5FC" fontcolor=black shape=box style="rounded,filled"]
+	bn1 [label="BatchNorm1d(64)
+(batch, 64, 30)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	conv2 [label="Conv1d(64→64, k=3, p=1)
++ ReLU
+(batch, 64, 30)" fillcolor="#B3E5FC" fontcolor=black shape=box style="rounded,filled"]
+	bn2 [label="BatchNorm1d(64)
+(batch, 64, 30)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	pool1 [label="MaxPool1d(k=2)
+(batch, 64, 15)" fillcolor="#4FC3F7" fontcolor=black shape=box style="rounded,filled"]
+	dropout1 [label="Dropout(p=0.4)
+(batch, 64, 15)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	conv3 [label="Conv1d(64→128, k=3, p=1)
++ ReLU
+(batch, 128, 15)" fillcolor="#B3E5FC" fontcolor=black shape=box style="rounded,filled"]
+	bn3 [label="BatchNorm1d(128)
+(batch, 128, 15)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	conv4 [label="Conv1d(128→128, k=3, p=1)
++ ReLU
+(batch, 128, 15)" fillcolor="#B3E5FC" fontcolor=black shape=box style="rounded,filled"]
+	bn4 [label="BatchNorm1d(128)
+(batch, 128, 15)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	pool2 [label="MaxPool1d(k=2)
+(batch, 128, 7)" fillcolor="#4FC3F7" fontcolor=black shape=box style="rounded,filled"]
+	dropout2 [label="Dropout(p=0.4)
+(batch, 128, 7)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	transpose2 [label="Transpose
+(batch, 7, 128)" fillcolor="#FFD54F" fontcolor=black shape=box style="rounded,filled"]
+	lstm1 [label="LSTM(128→64)
+num_layers=1
+(batch, 7, 64)" fillcolor="#C8E6C9" fontcolor=black shape=box style="rounded,filled"]
+	dropout3 [label="Dropout(p=0.4)
+(batch, 7, 64)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	lstm2 [label="LSTM(64→32)
+num_layers=1
+(batch, 7, 32)" fillcolor="#C8E6C9" fontcolor=black shape=box style="rounded,filled"]
+	dropout4 [label="Dropout(p=0.4)
+(batch, 7, 32)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	select_last [label="Select Last Timestep
+(batch, 32)" fillcolor="#FFD54F" fontcolor=black shape=box style="rounded,filled"]
+	fc1 [label="Linear(32→64)
++ ReLU
+(batch, 64)" fillcolor="#F8BBD0" fontcolor=black shape=box style="rounded,filled"]
+	bn5 [label="BatchNorm1d(64)
+(batch, 64)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	dropout5 [label="Dropout(p=0.5)
+(batch, 64)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	fc2 [label="Linear(64→32)
++ ReLU
+(batch, 32)" fillcolor="#F8BBD0" fontcolor=black shape=box style="rounded,filled"]
+	bn6 [label="BatchNorm1d(32)
+(batch, 32)" fillcolor="#81D4FA" fontcolor=black shape=box style="rounded,filled"]
+	dropout6 [label="Dropout(p=0.5)
+(batch, 32)" fillcolor="#FFE0B2" fontcolor=black shape=box style="rounded,filled"]
+	fc3 [label="Linear(32→1)
+(batch, 1)" fillcolor="#F48FB1" fontcolor=black shape=box style="rounded,filled"]
+	output [label="OUTPUT
+Energy Consumption Prediction" fillcolor="#E8F4F8" fontcolor=black shape=ellipse style="rounded,filled"]
+	input -> transpose1
+	transpose1 -> conv1
+	conv1 -> bn1
+	bn1 -> conv2
+	conv2 -> bn2
+	bn2 -> pool1
+	pool1 -> dropout1
+	dropout1 -> conv3
+	conv3 -> bn3
+	bn3 -> conv4
+	conv4 -> bn4
+	bn4 -> pool2
+	pool2 -> dropout2
+	dropout2 -> transpose2
+	transpose2 -> lstm1
+	lstm1 -> dropout3
+	dropout3 -> lstm2
+	lstm2 -> dropout4
+	dropout4 -> select_last
+	select_last -> fc1
+	fc1 -> bn5
+	bn5 -> dropout5
+	dropout5 -> fc2
+	fc2 -> bn6
+	bn6 -> dropout6
+	dropout6 -> fc3
+	fc3 -> output
+}

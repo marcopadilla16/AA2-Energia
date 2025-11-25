@@ -1,0 +1,317 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║    🚀 MODELO TRANSFORMER PARA FORECASTING DE TEMPERATURA                  ║
+║       Carpeta: transformer-carlos                                          ║
+║       Creado: Noviembre 2024                                              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📂 ESTRUCTURA DEL PROYECTO
+═══════════════════════════════════════════════════════════════════════════════
+
+transformer-carlos/
+├── 📓 temperatura_transformer.ipynb (26 KB)
+│   └─ Notebook principal con el modelo completo
+│      ├─ Carga de datos
+│      ├─ Definición de arquitectura Transformer
+│      ├─ Preparación de datos y secuencias
+│      ├─ Entrenamiento del modelo
+│      ├─ Evaluación y métricas
+│      ├─ Visualizaciones (6 gráficos)
+│      └─ Predicción futura
+│
+├── 📊 comparacion_modelos.ipynb (15 KB)
+│   └─ Comparación con otros métodos
+│      ├─ Baseline: Naive
+│      ├─ Baseline: Seasonal Naive
+│      ├─ Baseline: Moving Average
+│      └─ Análisis comparativo completo
+│
+├── 🐍 predict.py (7.1 KB)
+│   └─ Script para predicciones rápidas
+│      ├─ CLI con argumentos
+│      ├─ Predicción en lotes
+│      ├─ Desnormalización automática
+│      └─ Visualización opcional
+│
+├── ⚙️ config.json (953 B)
+│   └─ Configuración centralizada
+│      ├─ Parámetros del modelo
+│      ├─ Configuración de entrenamiento
+│      ├─ Rutas de datos
+│      └─ Parámetros de evaluación
+│
+├── 📝 README.md (6.0 KB)
+│   └─ Documentación detallada
+│      ├─ Descripción del proyecto
+│      ├─ Arquitectura del modelo
+│      ├─ Cómo usar
+│      ├─ Resultados esperados
+│      └─ Personalización
+│
+├── 🚀 GUIA_INICIO_RAPIDO.md (12 KB)
+│   └─ Guía para empezar rápidamente
+│      ├─ 3 pasos para comenzar
+│      ├─ Interpretación de resultados
+│      ├─ Solución de problemas
+│      └─ Recursos adicionales
+│
+├── 💡 ejemplos_uso.py (10 KB)
+│   └─ 10 ejemplos de uso avanzado
+│      ├─ Cargar modelo
+│      ├─ Predicción en batch
+│      ├─ Predicción iterativa
+│      ├─ Análisis de atención
+│      ├─ Comparación de modelos
+│      ├─ Datos nuevos
+│      ├─ Fine-tuning
+│      ├─ Ensemble
+│      ├─ Diagnóstico
+│      └─ Checkpoints
+│
+└── 💾 best_transformer_model.pth (se genera)
+    └─ Pesos del mejor modelo entrenado
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🏗️ ARQUITECTURA DEL MODELO TRANSFORMER
+═══════════════════════════════════════════════════════════════════════════════
+
+Input (48 pasos de tiempo)
+       ↓
+   Embedding (64 dims)
+       ↓
+Positional Encoding
+       ↓
+╔═════════════════════════════════════════════╗
+║  Transformer Encoder (3 capas)              ║
+├─────────────────────────────────────────────┤
+║  • Multi-Head Attention (4 heads)           ║
+║  • Feed Forward Network (256 units)         ║
+║  • Dropout: 0.1                             ║
+║  • LayerNorm                                ║
+╚═════════════════════════════════════════════╝
+       ↓
+   Flatten
+       ↓
+  Decoder Network:
+   • Dense(d_model * seq_len → 256)
+   • ReLU + Dropout
+   • Dense(256 → 128)
+   • ReLU + Dropout
+   • Dense(128 → 24)
+       ↓
+Output (24 predicciones)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 CARACTERÍSTICAS PRINCIPALES
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ENTRENAMIENTO
+  • Optimizador: Adam
+  • Learning rate: 0.001 con scheduler
+  • Loss: MSE (Mean Squared Error)
+  • Épocas: 100
+  • Batch size: 32
+  • Early stopping: ReduceLROnPlateau
+
+✅ EVALUACIÓN
+  • MSE (Mean Squared Error)
+  • RMSE (Root Mean Squared Error)
+  • MAE (Mean Absolute Error)
+  • R² (Coeficiente de determinación)
+  • MAPE (Mean Absolute Percentage Error)
+
+✅ VISUALIZACIONES AUTOMÁTICAS
+  1. training_loss.png → Convergencia del modelo
+  2. predictions.png → Predicciones vs reales (3 sets)
+  3. scatter_predictions.png → Correlación de predicciones
+  4. future_prediction.png → Extrapolación futura (72 pasos)
+  5. error_analysis.png → Distribución de errores
+
+✅ CAPACIDADES ADICIONALES
+  • Predicción iterativa (múltiples pasos)
+  • Comparación con baselines
+  • Análisis de atención
+  • Fine-tuning y transfer learning
+  • Ensemble de modelos
+  • Diagnósticos completos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 INICIO RÁPIDO
+═══════════════════════════════════════════════════════════════════════════════
+
+Paso 1: Abrir notebook principal
+  $ jupyter notebook temperatura_transformer.ipynb
+
+Paso 2: Ejecutar celdas en orden
+  • Importar librerías
+  • Cargar datos
+  • Definir arquitectura
+  • Preparar datos
+  • Entrenar modelo
+  • Evaluar y visualizar
+
+Paso 3: Hacer predicciones
+  $ python predict.py --visualize --steps 24
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📈 PARÁMETROS DEL MODELO
+═══════════════════════════════════════════════════════════════════════════════
+
+Parámetro              Valor    Descripción
+──────────────────────────────────────────────────────────────────────────────
+seq_len                48       Pasos históricos de entrada
+pred_len               24       Pasos a predecir
+d_model                64       Dimensión del embedding
+nhead                  4        Heads de atención multi-cabeza
+num_layers             3        Capas del transformer encoder
+dim_feedforward        256      Unidades en feed-forward network
+dropout                0.1      Tasa de dropout
+batch_size             32       Tamaño de batch
+learning_rate          0.001    Tasa de aprendizaje inicial
+epochs                 100      Número de épocas
+
+Total parámetros: ~180,000
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💾 ARCHIVOS GENERADOS DURANTE ENTRENAMIENTO
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ best_transformer_model.pth    Pesos del mejor modelo
+✓ training_loss.png             Gráfico de convergencia
+✓ predictions.png               Comparación predicciones vs reales
+✓ scatter_predictions.png       Scatter plot de correlación
+✓ future_prediction.png         Predicción futura
+✓ error_analysis.png            Análisis de errores
+✓ model_info.json               Información de configuración
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 COMANDOS ÚTILES
+═══════════════════════════════════════════════════════════════════════════════
+
+# Ejecutar predicción simple
+python predict.py
+
+# Con visualización
+python predict.py --visualize
+
+# Predicción más larga (48 pasos)
+python predict.py --steps 48 --visualize
+
+# Guardar predicciones en CSV
+python predict.py --output mis_predicciones.csv
+
+# Usar datos específicos
+python predict.py --data-path ../data/test_data.csv
+
+# Ver ejemplos avanzados
+python ejemplos_uso.py
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ VENTAJAS DE ESTE ENFOQUE
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Captura dependencias a largo plazo
+✓ Atención multi-cabeza para múltiples patrones
+✓ Paralelización eficiente durante entrenamiento
+✓ Flexible para diferentes longitudes de secuencia
+✓ Fácil de extender y personalizar
+✓ Comparación con baselines incluida
+✓ Documentación completa
+✓ Predicción futura automática
+✓ Análisis de errores detallado
+✓ Ejemplos avanzados incluidos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 CONTENIDO DE DOCUMENTACIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+README.md
+├─ Descripción general
+├─ Arquitectura detallada
+├─ Características principales
+├─ Cómo usar
+├─ Resultados esperados
+├─ Análisis del modelo
+├─ Ventajas y consideraciones
+├─ Personalización
+└─ Referencias
+
+GUIA_INICIO_RAPIDO.md
+├─ Inicio rápido (3 pasos)
+├─ Características principales
+├─ Uso del script de predicción
+├─ Entender el modelo
+├─ Interpretar resultados
+├─ Comparar con otros modelos
+├─ Modificar el modelo
+├─ Solucionar problemas
+├─ Guardar y cargar modelo
+├─ Recursos adicionales
+└─ Características avanzadas
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SOPORTE Y TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Problema: Error de importación de módulos
+Solución: pip install torch numpy pandas scikit-learn matplotlib
+
+Problema: GPU no disponible
+Solución: El código usa CPU automáticamente (más lento)
+
+Problema: Predicciones de mala calidad
+Solución: Aumentar epochs, ajustar learning_rate, más contexto histórico
+
+Problema: Insuficiente memoria
+Solución: Reducir batch_size, reducir d_model, usar CPU
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 PRÓXIMOS PASOS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ Ejecutar notebook principal
+2. ✅ Entender las métricas obtenidas
+3. ✅ Ejecutar comparación con baselines
+4. ✅ Hacer predicciones con predict.py
+5. ✅ Experimentar con parámetros
+6. ✅ Aplicar a datos propios
+7. ✅ Implementar mejoras personalizadas
+8. ✅ Realizar ensemble de modelos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎓 REFERENCIAS Y RECURSOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Transformer Original:
+  "Attention is All You Need" - Vaswani et al. (2017)
+  https://arxiv.org/abs/1706.03762
+
+Time Series Forecasting:
+  https://paperswithcode.com/area/time-series
+  https://stats.stackexchange.com/questions/tagged/time-series
+
+PyTorch Documentation:
+  https://pytorch.org/docs/
+
+Transformers en HuggingFace:
+  https://huggingface.co/transformers/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Creado por: Carlos (Maestría en Inteligencia Artificial)
+Fecha: Noviembre 2024
+Carpeta: /trabajo_practico/energia/transformer-carlos/
+
+¡Listo para comenzar! 🚀
