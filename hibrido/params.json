@@ -1,8 +1,8 @@
 {
     "FILE_PATH_DATA_OUTPUT":"data_2.csv",
     "COLUMNS_INTEREST":["fecha", "tipo_dia", "consumo", "potencia_pico", "temp_media_gba"],
-    "FEATURES_EXCLUDES":["fecha","tipo_dia","consumo"],
 
+    "FEATURES_EXCLUDES":["fecha", "tipo_dia", "hora_potencia_pico", "tipo_dia_encoded", "dia_semana", "mes", "dia_mes", "trimestre", "dia_año", "dia_semana_sin", "dia_semana_cos", "mes_sin", "mes_cos", "dia_año_sin", "dia_año_cos", "consumo_lag_1", "temp_lag_1", "consumo_lag_7", "temp_lag_7", "consumo_lag_14", "temp_lag_14", "consumo_lag_30", "temp_lag_30", "consumo_rolling_mean_7", "consumo_rolling_std_7", "temp_rolling_mean_7", "consumo_rolling_mean_14", "consumo_rolling_std_14", "temp_rolling_mean_14", "consumo_rolling_mean_30", "consumo_rolling_std_30", "temp_rolling_mean_30"],
     "NUM_COLUMNS":["consumo", "potencia_pico", "temp_media_gba"],
     "CAT_COLUMNS":["tipo_dia"],
     "DECIMAL_PRECISION":3,
