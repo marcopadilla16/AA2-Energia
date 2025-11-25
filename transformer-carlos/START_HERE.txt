@@ -1,0 +1,148 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          🚀 BIENVENIDO AL PROYECTO TRANSFORMER PARA FORECASTING           ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 OBJETIVO                                                                │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ Modelo de Deep Learning basado en Transformers para predicción de         │
+│ temperatura usando datos históricos de energía.                           │
+│                                                                            │
+│ Incluye:                                                                   │
+│  ✓ Implementación completa del Transformer desde cero                     │
+│  ✓ Entrenamiento automático con mejores pesos guardados                  │
+│  ✓ Comparación con métodos baseline (Naive, Seasonal, MA)                │
+│  ✓ 6 visualizaciones automáticas de resultados                           │
+│  ✓ Script CLI para predicciones rápidas                                   │
+│  ✓ Documentación detallada y ejemplos avanzados                          │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ INICIO RÁPIDO (3 PASOS)                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ 1️⃣  LEER DOCUMENTACIÓN (5 minutos)                                        │
+│    Abre: GUIA_INICIO_RAPIDO.md                                            │
+│                                                                            │
+│ 2️⃣  EJECUTAR NOTEBOOK (30-60 minutos)                                     │
+│    jupyter notebook temperatura_transformer.ipynb                         │
+│    Ejecuta las celdas en orden (Kernel → Run All Cells)                   │
+│                                                                            │
+│ 3️⃣  VER RESULTADOS (5 minutos)                                            │
+│    Los gráficos se generan automáticamente al final del notebook          │
+│    • training_loss.png - Convergencia                                     │
+│    • predictions.png - Predicciones vs reales                             │
+│    • scatter_predictions.png - Correlación                                │
+│    • future_prediction.png - Extrapolación futura                         │
+│    • error_analysis.png - Análisis de errores                             │
+│    • best_transformer_model.pth - Modelo entrenado                        │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 📚 ARCHIVOS PRINCIPALES                                                    │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ INDEX.md                                    ← Índice completo de archivos │
+│ GUIA_INICIO_RAPIDO.md                      ← Guía paso a paso           │
+│ README.md                                   ← Documentación técnica      │
+│ RESUMEN_PROYECTO.txt                        ← Resumen ejecutivo         │
+│                                                                            │
+│ temperatura_transformer.ipynb               ← ⭐ NOTEBOOK PRINCIPAL     │
+│ comparacion_modelos.ipynb                   ← Comparación con baselines │
+│                                                                            │
+│ predict.py                                  ← Script para predicciones  │
+│ ejemplos_uso.py                             ← 10 ejemplos avanzados    │
+│                                                                            │
+│ config.json                                 ← Configuración centralizada│
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 REQUISITOS                                                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ Python 3.7+                                                               │
+│ pip install torch numpy pandas scikit-learn matplotlib seaborn scipy     │
+│                                                                            │
+│ O ejecuta:                                                                │
+│ pip install -r requirements.txt                                           │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 PRÓXIMOS PASOS                                                          │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ 1. Lee: GUIA_INICIO_RAPIDO.md                                            │
+│    → Entiende la estructura del proyecto                                  │
+│    → Aprende cómo usar el modelo                                          │
+│    → Soluciona problemas comunes                                          │
+│                                                                            │
+│ 2. Abre: temperatura_transformer.ipynb                                    │
+│    → Ejecuta el notebook completo                                         │
+│    → Analiza las visualizaciones generadas                                │
+│    → Entiende las métricas obtenidas                                      │
+│                                                                            │
+│ 3. Ejecuta: python predict.py --visualize                                │
+│    → Haz predicciones rápidas                                             │
+│    → Experimenta con diferentes parámetros                                │
+│                                                                            │
+│ 4. Lee: comparacion_modelos.ipynb                                         │
+│    → Compara con métodos baseline                                         │
+│    → Entiende las ventajas del Transformer                                │
+│                                                                            │
+│ 5. Explora: ejemplos_uso.py                                              │
+│    → 10 ejemplos de técnicas avanzadas                                    │
+│    → Aprende fine-tuning, ensemble, etc.                                 │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 💡 TIPS ÚTILES                                                             │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ • Los datos ya están listos en ../data/                                   │
+│ • El modelo se entrena automáticamente en 100 épocas (~5-10 min)         │
+│ • Los mejores pesos se guardan automáticamente                            │
+│ • GPU se detecta automáticamente (CPU si no disponible)                   │
+│ • Todas las visualizaciones se guardan como PNG                           │
+│ • Las métricas se muestran en el notebook y en JSON                       │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 📊 QUÉ APRENDES                                                            │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ ✓ Arquitectura Transformer desde cero                                     │
+│ ✓ Multi-Head Attention                                                    │
+│ ✓ Positional Encoding                                                     │
+│ ✓ Time Series Forecasting                                                │
+│ ✓ Evaluación de modelos                                                   │
+│ ✓ Visualización de resultados                                             │
+│ ✓ Comparación con baselines                                               │
+│ ✓ Fine-tuning y transfer learning                                         │
+│ ✓ Ensemble de modelos                                                     │
+│ ✓ Producción de modelos Deep Learning                                    │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║  👉 EMPIEZA AQUÍ: Lee GUIA_INICIO_RAPIDO.md                              ║
+║                                                                            ║
+║  Si tienes prisa: Ejecuta temperatura_transformer.ipynb ahora             ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+¿Preguntas? Consulta:
+  • INDEX.md - Índice completo de archivos
+  • README.md - Documentación técnica
+  • RESUMEN_PROYECTO.txt - Resumen ejecutivo
+
+¡Que disfrutes aprendiendo sobre Transformers! 🚀

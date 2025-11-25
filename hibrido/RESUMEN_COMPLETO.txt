@@ -1,0 +1,386 @@
+================================================================================
+                    RESUMEN COMPLETO DE VISUALIZACIONES
+                        ARQUITECTURA CNN-LSTM
+================================================================================
+
+FECHA: 2025-11-25
+MODELO: CNN-LSTM Hybrid para Forecasting de Consumo de Energía (PyTorch)
+UBICACION: /Users/carbonecar/maestria_ia/AAII/trabajo_practico/energia/hibrido/
+
+================================================================================
+                    ARCHIVOS GENERADOS (11 ARCHIVOS)
+================================================================================
+
+DIAGRAMAS VISUALES (3 archivos PNG):
+  1. arquitectura_cnn_lstm.png (997 KB)
+     ├─ Diagrama completo de arquitectura
+     ├─ Todas las capas del modelo
+     ├─ Dimensiones entrada/salida
+     ├─ Tipos de capas con colores
+     ├─ Flujo de datos (arriba hacia abajo)
+     ├─ Leyenda de tipos de capas
+     ├─ Panel de estadísticas
+     └─ Descripciones de bloques
+
+  2. analisis_arquitectura_cnn_lstm.png (854 KB)
+     ├─ Gráfico de barras: parámetros por capa
+     ├─ Pie chart: distribución por tipo
+     ├─ Flujo detallado de dimensiones
+     ├─ Tabla de información general
+     ├─ Métricas del modelo
+     └─ Información de configuración
+
+  3. arquitectura_cnn_lstm_graphviz.png (75 KB)
+     ├─ Diagrama técnico Graphviz
+     ├─ Flujo de datos compacto
+     ├─ Colores por tipo de operación
+     ├─ Conexiones explícitas
+     └─ Formato profesional
+
+SCRIPTS PYTHON (4 archivos):
+  4. visualizar_arquitectura_cnn_lstm.py (13 KB)
+     ├─ Genera diagrama principal con matplotlib
+     ├─ Crea visualización completa
+     ├─ Muestra dimensiones y flujo
+     └─ Ejecutable independientemente
+
+  5. analizar_arquitectura_cnn_lstm.py (11 KB)
+     ├─ Analiza parámetros del modelo
+     ├─ Crea gráficos de distribución
+     ├─ Genera tablas CSV
+     └─ Ejecutable independientemente
+
+  6. visualizar_arquitectura_graphviz.py (4.2 KB)
+     ├─ Genera diagrama Graphviz
+     ├─ Crea código DOT editable
+     ├─ Instala dependencias automáticamente
+     └─ Ejecutable independientemente
+
+  7. generar_diagramas_arquitectura.py (4.3 KB)
+     ├─ SCRIPT MAESTRO
+     ├─ Ejecuta todos los anteriores
+     ├─ Genera resumen completo
+     └─ Recomendado para regeneración
+
+DATOS Y METADATOS (3 archivos):
+  8. parametros_por_capa.csv (575 B)
+     ├─ Detalles de cada capa
+     ├─ Tipo de capa
+     ├─ Canales de entrada/salida
+     ├─ Tamaño de kernel
+     ├─ Número de parámetros
+     └─ Importable a Excel/Pandas
+
+  9. resumen_modelo.csv (165 B)
+     ├─ Resumen de métricas generales
+     ├─ Total de parámetros
+     ├─ Dimensiones entrada/salida
+     ├─ Número de capas
+     └─ Información de arquitectura
+
+  10. arquitectura_cnn_lstm.dot (3.9 KB)
+      ├─ Código Graphviz puro
+      ├─ Editable en editor de texto
+      ├─ Regenerable a múltiples formatos
+      ├─ PDF, SVG, PNG, etc.
+      └─ Referencia técnica
+
+DOCUMENTACION (3 archivos):
+  11. ARQUITECTURA_CNN_LSTM.md (11 KB)
+      ├─ Especificaciones técnicas completas
+      ├─ Descripción de cada bloque
+      ├─ Regularización y optimización
+      ├─ Flujo de datos
+      ├─ Interpretación de arquitectura
+      ├─ Estadísticas del modelo
+      └─ Referencias bibliográficas
+
+  12. README_VISUALIZACIONES.md
+      ├─ Guía completa de contenidos
+      ├─ Instrucciones de uso
+      ├─ Interpretación de diagramas
+      ├─ Troubleshooting
+      ├─ Preguntas frecuentes
+      └─ Uso de archivos CSV
+
+  13. GUIA_RAPIDA.txt
+      ├─ Referencia rápida
+      ├─ Resumen visual
+      ├─ Interpretación de colores
+      ├─ Pasos rápidos
+      └─ FAQ concentrado
+
+================================================================================
+                    ESTADISTICAS DEL MODELO
+================================================================================
+
+ARQUITECTURA:
+  Input → CNN-1 → CNN-2 → LSTM → Dense → Output
+
+PARAMETROS:
+  Total: 158,593
+  Entrenables: 158,593
+  Distribucion:
+    Conv1d:    91,200 (57.5%)
+    LSTM:      62,208 (39.2%)
+    Linear:     4,225 (2.7%)
+    BatchNorm:    960 (0.6%)
+
+DIMENSIONES PRINCIPALES:
+  Input:           (batch, 30 timesteps, 25 features)
+  CNN Block 1:     Reduce 30→15, Expande 25→64 features
+  CNN Block 2:     Reduce 15→7, Expande 64→128 features
+  LSTM Block:      Procesa 128 features, Output 32
+  Dense Block:     32 features → 64 → 32 → 1
+  Output:          (batch, 1)
+
+CAPAS:
+  Convolucionales: 4 (Conv1d con BatchNorm)
+  LSTM:            2
+  Linear:          3
+  Dropout:         6 puntos (0.4 y 0.5)
+  BatchNorm:       6 capas
+
+REGULARIZACION:
+  • Dropout: 0.4 (CNN/LSTM), 0.5 (Dense)
+  • BatchNormalization: Todas las operaciones lineales
+  • L2 Regularization: weight_decay=1e-4
+  • Early Stopping: patience=5
+  • Learning Rate Scheduler: ReduceLROnPlateau
+
+================================================================================
+                    COMO USAR LOS ARCHIVOS
+================================================================================
+
+PASO 1: VER LOS DIAGRAMAS
+  Abrir estos archivos con un visor de imágenes (en este orden):
+  1. arquitectura_cnn_lstm.png              ← Diagrama completo (INICIO)
+  2. analisis_arquitectura_cnn_lstm.png     ← Análisis de parámetros
+  3. arquitectura_cnn_lstm_graphviz.png    ← Flujo técnico
+
+PASO 2: ENTENDER LA ARQUITECTURA
+  Leer estos documentos (en este orden):
+  1. GUIA_RAPIDA.txt                        ← Referencia rápida
+  2. ARQUITECTURA_CNN_LSTM.md               ← Especificaciones técnicas
+  3. README_VISUALIZACIONES.md              ← Guía completa
+
+PASO 3: REVISAR DETALLES
+  Consultar estos archivos según necesidad:
+  • parametros_por_capa.csv                ← Detalles técnicos
+  • resumen_modelo.csv                      ← Resumen general
+
+PASO 4: REGENERAR (SI MODIFICA EL MODELO)
+  python generar_diagramas_arquitectura.py
+
+================================================================================
+                    INTERPRETACION DE DIAGRAMAS
+================================================================================
+
+DIAGRAMA PRINCIPAL (arquitectura_cnn_lstm.png):
+  
+  ESTRUCTURA:
+  • Entrada arriba
+  • Flujo descendente
+  • Salida abajo
+  • Flechas verdes = flujo principal
+
+  COLORES:
+  • Azul claro = Conv1d
+  • Verde = LSTM
+  • Rosa = Linear (Dense)
+  • Amarillo = Activaciones/Transpose
+  • Naranja = Dropout
+  • Gris = BatchNormalization
+
+  LECTURA:
+  • Siga las flechas de arriba hacia abajo
+  • Lea las dimensiones en cada caja
+  • Los números indican features/timesteps
+
+ANALISIS DE PARAMETROS (analisis_arquitectura_cnn_lstm.png):
+
+  GRAFICO 1 (Barras):
+  • Muestra parámetros por capa
+  • Más largo = más parámetros
+  • LSTM y Conv1d dominan
+
+  GRAFICO 2 (Pie):
+  • Porcentaje por tipo de capa
+  • Conv1d: ~57.5%
+  • LSTM: ~39.2%
+  • Linear: ~2.7%
+
+DIAGRAMA GRAPHVIZ (arquitectura_cnn_lstm_graphviz.png):
+
+  • Flujo técnico compacto
+  • Nodos = operaciones
+  • Flechas = conexiones
+  • Colores = tipos de operación
+
+================================================================================
+                    CARACTERISTICAS PRINCIPALES
+================================================================================
+
+CNN (Convolutional Neural Networks):
+  ✓ Extrae patrones locales en series temporales
+  ✓ Reduce dimensionalidad mediante MaxPooling
+  ✓ Eficiente computacionalmente
+  ✓ 4 capas convolucionales con BatchNorm
+
+LSTM (Long Short-Term Memory):
+  ✓ Captura dependencias temporales a largo plazo
+  ✓ Mantiene estado (memoria) a través de la secuencia
+  ✓ Evita vanishing/exploding gradients
+  ✓ 2 capas LSTM cascadas
+
+DENSE LAYERS:
+  ✓ Proyecta características a predicción final
+  ✓ Aprendizaje no-lineal adicional
+  ✓ Estabilización con BatchNorm
+  ✓ 3 capas Linear (32→64→32→1)
+
+REGULARIZACION:
+  ✓ Dropout en 6 puntos estratégicos
+  ✓ BatchNormalization en todas las operaciones
+  ✓ L2 Regularization (weight_decay)
+  ✓ Early Stopping basado en validación
+
+================================================================================
+                    SCRIPTS EJECUTABLES
+================================================================================
+
+OPCION 1: Generar todos los diagramas (RECOMENDADO)
+  $ python generar_diagramas_arquitectura.py
+  
+  Genera automáticamente:
+  • arquitectura_cnn_lstm.png
+  • analisis_arquitectura_cnn_lstm.png
+  • arquitectura_cnn_lstm_graphviz.png
+  • parametros_por_capa.csv
+  • resumen_modelo.csv
+
+OPCION 2: Generar solo diagrama principal
+  $ python visualizar_arquitectura_cnn_lstm.py
+
+OPCION 3: Generar solo análisis de parámetros
+  $ python analizar_arquitectura_cnn_lstm.py
+
+OPCION 4: Generar solo diagrama Graphviz
+  $ python visualizar_arquitectura_graphviz.py
+
+REQUISITOS:
+  pip install torch matplotlib graphviz pandas numpy
+
+  Para Graphviz del sistema:
+  • macOS: brew install graphviz
+  • Linux: sudo apt-get install graphviz
+  • Windows: https://graphviz.org/download/
+
+================================================================================
+                    FLUJO COMPLETO DE DATOS
+================================================================================
+
+ENTRADA:
+  └─ (batch, 30 timesteps, 25 features)
+     30 días históricos × 25 características por día
+
+CNN BLOCK 1:
+  ├─ Conv1d(25→64) + ReLU + BatchNorm
+  ├─ Conv1d(64→64) + ReLU + BatchNorm
+  ├─ MaxPool1d: 30→15 timesteps
+  ├─ Dropout(0.4)
+  └─ Output: (batch, 64, 15)
+
+CNN BLOCK 2:
+  ├─ Conv1d(64→128) + ReLU + BatchNorm
+  ├─ Conv1d(128→128) + ReLU + BatchNorm
+  ├─ MaxPool1d: 15→7 timesteps
+  ├─ Dropout(0.4)
+  └─ Output: (batch, 128, 7)
+
+LSTM BLOCK:
+  ├─ LSTM(128→64): 7 timesteps → 7 timesteps
+  ├─ Dropout(0.4)
+  ├─ LSTM(64→32): 7 timesteps → 7 timesteps
+  ├─ Dropout(0.4)
+  ├─ Select Last Timestep: 7→1
+  └─ Output: (batch, 32)
+
+DENSE BLOCK:
+  ├─ Linear(32→64) + ReLU + BatchNorm
+  ├─ Dropout(0.5)
+  ├─ Linear(64→32) + ReLU + BatchNorm
+  ├─ Dropout(0.5)
+  ├─ Linear(32→1)
+  └─ Output: (batch, 1)
+
+SALIDA:
+  └─ (batch, 1) - Predicción de consumo energético
+
+================================================================================
+                    ARCHIVOS RELACIONADOS
+================================================================================
+
+Modelo Original:
+  /Users/carbonecar/maestria_ia/AAII/trabajo_practico/energia/hibrido/cnn_lstm.ipynb
+
+Todos los archivos generados están en:
+  /Users/carbonecar/maestria_ia/AAII/trabajo_practico/energia/hibrido/
+
+Archivos PNG pueden verse con:
+  • macOS: open archivo.png
+  • Linux: xdg-open archivo.png
+  • Windows: start archivo.png
+
+CSVs pueden abrirse con:
+  • Excel
+  • Google Sheets
+  • Python Pandas
+
+================================================================================
+                    PROXIMOS PASOS
+================================================================================
+
+1. Examine el diagrama principal: arquitectura_cnn_lstm.png
+2. Lea la documentación: ARQUITECTURA_CNN_LSTM.md
+3. Consulte detalles en CSVs si necesita información específica
+4. Si modifica el modelo, ejecute: python generar_diagramas_arquitectura.py
+5. Comparta los diagramas para presentaciones o documentación
+
+================================================================================
+                    PREGUNTAS COMUNES
+================================================================================
+
+¿Cuántos parámetros tiene el modelo?
+  → 158,593 parámetros entrenables
+
+¿Por qué reduce la secuencia?
+  → MaxPooling reduce 30→15→7 para extraer características multi-escala
+
+¿Qué significa cada número en las cajas?
+  → (batch, timesteps, features) - p.ej. (B, 30, 25) = batch muestras, 30 días, 25 características
+
+¿Puedo cambiar la arquitectura?
+  → Sí, edite la clase CNNLSTMModel en cnn_lstm.ipynb
+
+¿Cómo regenero los diagramas?
+  → python generar_diagramas_arquitectura.py
+
+¿Dónde están los archivos?
+  → /trabajo_practico/energia/hibrido/
+
+================================================================================
+                    FIN DE RESUMEN
+================================================================================
+
+Todos los archivos están listos para usar, ver y compartir.
+
+Para empezar: Abra arquitectura_cnn_lstm.png
+
+Para entender: Lea ARQUITECTURA_CNN_LSTM.md
+
+Para detalles: Consulte parametros_por_capa.csv
+
+Preguntas: Vea README_VISUALIZACIONES.md
+
+================================================================================

@@ -1,0 +1,127 @@
+================================================================================
+                    GUIA RAPIDA - ARQUITECTURA CNN-LSTM
+================================================================================
+
+ARCHIVOS PRINCIPALES:
+================================================================================
+
+DIAGRAMAS VISUALES (Abrir con visor de imágenes):
+  1. arquitectura_cnn_lstm.png ..................... Diagrama detallado principal
+  2. analisis_arquitectura_cnn_lstm.png ........... Análisis de parámetros
+  3. arquitectura_cnn_lstm_graphviz.png .......... Flujo de datos compacto
+
+SCRIPTS EJECUTABLES:
+  • visualizar_arquitectura_cnn_lstm.py ......... Genera diagrama principal
+  • analizar_arquitectura_cnn_lstm.py ........... Genera análisis de parámetros
+  • visualizar_arquitectura_graphviz.py ........ Genera diagrama Graphviz
+  • generar_diagramas_arquitectura.py .......... Ejecuta TODOS los anteriores
+
+DOCUMENTACION:
+  • ARQUITECTURA_CNN_LSTM.md .................. Especificaciones técnicas completas
+  • README_VISUALIZACIONES.md ................ Guía detallada de contenidos
+
+DATOS:
+  • parametros_por_capa.csv .................. Detalles de cada capa
+  • resumen_modelo.csv ....................... Resumen del modelo
+  • arquitectura_cnn_lstm.dot ................ Código Graphviz editable
+
+================================================================================
+                         COMO USAR RAPIDAMENTE
+================================================================================
+
+OPCION 1: Ver los diagramas (RECOMENDADO)
+  1. Abra: arquitectura_cnn_lstm.png
+  2. Luego: analisis_arquitectura_cnn_lstm.png
+  3. Y también: arquitectura_cnn_lstm_graphviz.png
+
+OPCION 2: Regenerar todos los diagramas
+  python generar_diagramas_arquitectura.py
+
+OPCION 3: Ver la documentación
+  1. Lea: ARQUITECTURA_CNN_LSTM.md
+  2. Luego: README_VISUALIZACIONES.md
+
+================================================================================
+                         RESUMEN RAPIDO
+================================================================================
+
+ARQUITECTURA:
+  Input ──→ CNN Block 1 ──→ CNN Block 2 ──→ LSTM Block ──→ Dense Block ──→ Output
+  (30,25)    (30,15→64)    (15,7→128)     (7,32)        (32→64→32)      (1)
+
+CARACTERISTICAS CLAVE:
+  • Total de parámetros: 158,593
+  • Capas: 4 Conv + 2 LSTM + 3 Linear
+  • Regularización: Dropout + BatchNorm + L2 + Early Stopping
+  • Entrada: 30 días históricos × 25 características
+  • Salida: 1 predicción (consumo para el siguiente día)
+
+DIMENSIONES PRINCIPALES:
+  Input:           (batch, 30 timesteps, 25 features)
+  CNN Block 1:     Reduce secuencia 30→15, expande features 25→64
+  CNN Block 2:     Reduce secuencia 15→7, expande features 64→128
+  LSTM Block:      Procesa 128 características
+  Dense Block:     32 características → 1 predicción
+  Output:          (batch, 1)
+
+DISTRIBUCION DE PARAMETROS:
+  Conv1d:   91,200 (57.5%)
+  LSTM:     62,208 (39.2%)
+  Linear:    4,225 (2.7%)
+  BatchNorm:   960 (0.6%)
+
+================================================================================
+                      INTERPRETACION DE COLORES
+================================================================================
+
+En los diagramas:
+
+  Azul Claro      = Convolucionales (Conv1d)
+  Verde           = LSTM
+  Rosa            = Capas Densas (Linear)
+  Amarillo        = Activaciones / Transpose
+  Naranja         = Dropout
+  Gris            = BatchNormalization
+  Verde (flecha)  = Flujo principal de datos
+
+================================================================================
+                      REQUISITOS
+================================================================================
+
+Para ejecutar los scripts:
+  pip install torch matplotlib graphviz pandas numpy
+
+Para Graphviz en el sistema:
+  macOS:  brew install graphviz
+  Linux:  sudo apt-get install graphviz
+  Windows: Descargar desde https://graphviz.org/download/
+
+================================================================================
+                      PREGUNTAS FRECUENTES
+================================================================================
+
+P: ¿Dónde veo el diagrama principal?
+R: Abra arquitectura_cnn_lstm.png - muestra toda la arquitectura completa
+
+P: ¿Cómo veo cuántos parámetros tiene cada capa?
+R: Abra analisis_arquitectura_cnn_lstm.png - tiene gráficos y CSV
+
+P: ¿Puedo modificar la arquitectura?
+R: Sí, en cnn_lstm.ipynb - Clase CNNLSTMModel. Luego regenera los diagramas.
+
+P: ¿Qué significan las dimensiones?
+R: (batch, timesteps, features) - p.ej. (32, 30, 25) = 32 muestras, 30 días, 25 características
+
+P: ¿Por qué reduce la secuencia?
+R: MaxPooling reduce 30→15→7 para extraer características de mayor escala
+
+================================================================================
+                      SIGUIENTE PASO
+================================================================================
+
+1. Abre arquitectura_cnn_lstm.png para ver el diagrama completo
+2. Lee ARQUITECTURA_CNN_LSTM.md para entender cada sección
+3. Consulta los CSV para detalles técnicos
+4. Ejecuta generar_diagramas_arquitectura.py para regenerar si modifica el modelo
+
+================================================================================

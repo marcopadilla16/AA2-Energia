@@ -1,0 +1,48 @@
+
+╔════════════════════════════════════════════════════════════════════════════════════════╗
+║                    REPORTE FINAL - GRIDSEARCH CNN-LSTM                                 ║
+╚════════════════════════════════════════════════════════════════════════════════════════╝
+
+FECHA DE EJECUCIÓN: 2025-11-23 22:39:04
+
+📊 ESTADÍSTICAS GENERALES:
+──────────────────────────────────────────────────────────────────────────────────────────
+  • Combinaciones totales en espacio: 729
+  • Combinaciones evaluadas: 30
+  • Mejor Validation Loss: 0.289258
+  • Peor Validation Loss: 1.267899
+  • MAE Promedio en Test: 41.81 GWh
+  • R² Promedio en Test: 0.1465
+
+🏆 MEJOR CONFIGURACIÓN:
+──────────────────────────────────────────────────────────────────────────────────────────
+  Learning Rate:     0.002
+  LSTM Hidden 1:     96
+  LSTM Hidden 2:     48
+  Dropout Rate:      0.3
+  Weight Decay:      1e-03
+  Patience (Early Stopping): 5
+
+📈 MÉTRICAS DE DESEMPEÑO:
+──────────────────────────────────────────────────────────────────────────────────────────
+  Validation Loss:   0.289258
+  Validation MAE:    0.5623
+  Test MAE:          39.21 GWh
+  Test RMSE:         51.32 GWh
+  Test R² Score:     0.2470
+  Best Epoch:        4
+
+💡 RECOMENDACIONES:
+──────────────────────────────────────────────────────────────────────────────────────────
+  1. Usar esta configuración como base para el entrenamiento final
+  2. Considerar fine-tuning adicional alrededor de estos valores
+  3. Validar resultados con múltiples ejecuciones (diferentes seeds)
+  4. Monitorear métricas durante el entrenamiento
+
+📁 ARCHIVOS GENERADOS:
+──────────────────────────────────────────────────────────────────────────────────────────
+  • gridsearch_results.csv - Todas las configuraciones evaluadas
+  • best_hyperparameters.json - Mejor configuración en formato JSON
+  • gridsearch_analysis.png - Visualización de relaciones entre parámetros
+
+══════════════════════════════════════════════════════════════════════════════════════════
